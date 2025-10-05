@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prova de Funções Afins e Quadráticas</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .question {
+            margin-bottom: 25px;
+            padding: 15px;
+            border-left: 4px solid #3498db;
+            background-color: #f8f9fa;
+        }
+        .question-number {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .options {
+            margin-left: 20px;
+        }
+        .option {
+            margin-bottom: 5px;
+        }
+        .button-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+        button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .btn-resolucao {
+            background-color: #3498db;
+            color: white;
+        }
+        .btn-definicoes {
+            background-color: #2ecc71;
+            color: white;
+        }
+        .btn-bizu {
+            background-color: #e74c3c;
+            color: white;
+        }
+        .btn-desenhos {
+            background-color: #9b59b6;
+            color: white;
+        }
+        .btn-simulado {
+            background-color: #f39c12;
+            color: white;
+        }
+        .btn-autismo {
+            background-color: #16a085;
+            color: white;
+        }
+        .content-panel {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+        }
+        .active {
+            display: block;
+        }
+        .image-container {
+            text-align: center;
+            margin: 15px 0;
+        }
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .bizu-item {
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: #fff;
+            border-radius: 4px;
+            border-left: 4px solid #e74c3c;
+        }
+        .definition-item {
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: #fff;
+            border-radius: 4px;
+            border-left: 4px solid #2ecc71;
+        }
+        .simulado-option {
+            margin-bottom: 10px;
+        }
+        .simulado-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        .simulado-question {
+            padding: 15px;
+            border-left: 4px solid #f39c12;
+            background-color: #fef9e7;
+        }
+        .resolucao-simulado {
+            padding: 15px;
+            border-left: 4px solid #16a085;
+            background-color: #e8f6f3;
+            border-radius: 8px;
+        }
+        .answer-input {
+            margin-top: 10px;
+            padding: 8px;
+            width: 100%;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .check-button {
+            background-color: #2ecc71;
+            color: white;
+            margin-top: 10px;
+        }
+        .result {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        .correct {
+            color: #2ecc71;
+        }
+        .incorrect {
+            color: #e74c3c;
+        }
+        
+        /* Estilos específicos para o painel autismo */
+        .autismo-item {
+            margin-bottom: 25px;
+            padding: 15px;
+            background-color: #e8f6f3;
+            border-radius: 8px;
+            border: 2px solid #16a085;
+        }
+        .autismo-title {
+            color: #16a085;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        .autismo-step {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+        .autismo-step:before {
+            content: "➡";
+            position: absolute;
+            left: 0;
+            color: #16a085;
+        }
+        .autismo-example {
+            background-color: #d1f2eb;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            border-left: 3px solid #16a085;
+        }
+        .autismo-visual {
+            text-align: center;
+            margin: 15px 0;
+            padding: 10px;
+            background-color: white;
+            border-radius: 5px;
+        }
+        .autismo-tip {
+            background-color: #abebd6;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-style: italic;
+        }
+        .autismo-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        .autismo-table th, .autismo-table td {
+            border: 1px solid #16a085;
+            padding: 8px;
+            text-align: center;
+        }
+        .autismo-table th {
+            background-color: #a3e4d7;
+        }
+        .coordinate-plane {
+            width: 300px;
+            height: 300px;
+            border: 1px solid #ccc;
+            background-color: white;
+            margin: 0 auto;
+            position: relative;
+        }
+        .axis {
+            position: absolute;
+            background-color: black;
+        }
+        .x-axis {
+            width: 100%;
+            height: 1px;
+            top: 50%;
+            left: 0;
+        }
+        .y-axis {
+            width: 1px;
+            height: 100%;
+            top: 0;
+            left: 50%;
+        }
+        .function-point {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background-color: red;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .function-line {
+            position: absolute;
+            height: 2px;
+            background-color: blue;
+            transform-origin: left center;
+        }
+        .formula-box {
+            background-color: #fffacd;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #ffd700;
+            margin: 15px 0;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+        }
+        .step-by-step {
+            background-color: #f0f8ff;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #4169e1;
+            margin: 15px 0;
+        }
+        .step-number {
+            background-color: #4169e1;
+            color: white;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        .quadratic-simulado {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+        }
+        .questao-resolvida {
+            background-color: #e1f5fe;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #0288d1;
+            margin: 15px 0;
+        }
+        .questao-titulo {
+            color: #0288d1;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .passo-resolucao {
+            margin-bottom: 8px;
+            padding-left: 15px;
+            border-left: 2px solid #4fc3f7;
+        }
+        .highlight {
+            background-color: #ffffcc;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        .resolucao-titulo {
+            color: #16a085;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        .passo-simulado {
+            margin-bottom: 8px;
+            padding: 5px;
+            background-color: #d1f2eb;
+            border-radius: 4px;
+        }
+        @media (max-width: 768px) {
+            .simulado-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Prova de Funções Afins e Quadráticas</h1>
+        
+        <div class="button-container">
+            <button class="btn-resolucao" onclick="togglePanel('resolucao')">Resolução Passo a Passo</button>
+            <button class="btn-definicoes" onclick="togglePanel('definicoes')">Definições dos Tópicos</button>
+            <button class="btn-bizu" onclick="togglePanel('bizu')">Bizu dos Tópicos</button>
+            <button class="btn-desenhos" onclick="togglePanel('desenhos')">Desenhos e Imagens</button>
+            <button class="btn-simulado" onclick="togglePanel('simulado')">Simulado Interativo</button>
+            <button class="btn-autismo" onclick="togglePanel('autismo')">Explicação para Autistas</button>
+        </div>
+        
+        <!-- Painel de Resolução Passo a Passo -->
+        <div id="resolucao" class="content-panel">
+            <h2>Resolução Passo a Passo das 10 Questões</h2>
+            
+            <div class="question">
+                <div class="question-number">Questão 1 - Resolução:</div>
+                <p>Uma empresa de táxi cobra R$ 5,00 de bandeirada mais R$ 2,50 por quilômetro rodado.</p>
+                <p><strong>a)</strong> Função que representa o custo: C(x) = 2,50x + 5,00</p>
+                <p><strong>b)</strong> Para 10km: C(10) = 2,50×10 + 5,00 = 25,00 + 5,00 = R$ 30,00</p>
+                <p><strong>c)</strong> Para R$ 40,00: 40 = 2,50x + 5 → 2,50x = 35 → x = 14km</p>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 2 - Resolução:</div>
+                <p>Resolva o sistema: y = 2x + 1 e y = -x + 4</p>
+                <p><strong>Passo 1:</strong> Igualar as duas equações: 2x + 1 = -x + 4</p>
+                <p><strong>Passo 2:</strong> Juntar os termos com x: 2x + x = 4 - 1 → 3x = 3</p>
+                <p><strong>Passo 3:</strong> Encontrar x: x = 3 ÷ 3 = 1</p>
+                <p><strong>Passo 4:</strong> Substituir x em qualquer equação: y = 2×1 + 1 = 3</p>
+                <p><strong>Resposta:</strong> x = 1, y = 3</p>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 3 - Resolução:</div>
+                <p>Dada f(x) = x² - 4x + 3, calcule:</p>
+                <p><strong>a)</strong> f(0) = 0² - 4×0 + 3 = 0 - 0 + 3 = 3</p>
+                <p><strong>b)</strong> f(2) = 2² - 4×2 + 3 = 4 - 8 + 3 = -1</p>
+                <p><strong>c)</strong> f(-1) = (-1)² - 4×(-1) + 3 = 1 + 4 + 3 = 8</p>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 4 - Resolução:</div>
+                <p>Para f(x) = x² - 4x + 3, determine:</p>
+                <p><strong>a)</strong> Concavidade: a = 1 > 0 → Concavidade para CIMA</p>
+                <p><strong>b)</strong> Vértice: xv = -b/(2a) = -(-4)/(2×1) = 4/2 = 2</p>
+                <p>yv = f(2) = 2² - 4×2 + 3 = 4 - 8 + 3 = -1 → V = (2, -1)</p>
+                <p><strong>c)</strong> Interseção com eixo y: (0, c) = (0, 3)</p>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 5 - Resolução:</div>
+                <p>Para f(x) = x² - 5x + 6, encontre as raízes:</p>
+                <p><strong>a)</strong> Δ = b² - 4ac = (-5)² - 4×1×6 = 25 - 24 = 1</p>
+                <p><strong>b)</strong> x₁ = [-b + √Δ]/(2a) = [5 + 1]/2 = 6/2 = 3</p>
+                <p><strong>c)</strong> x₂ = [-b - √Δ]/(2a) = [5 - 1]/2 = 4/2 = 2</p>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 6 - Resolução:</div>
+                <p>Um objeto é lançado e sua altura é h(t) = -5t² + 20t</p>
+                <p><strong>a)</strong> Altura em t = 1s: h(1) = -5×1² + 20×1 = -5 + 20 = 15m</p>
+                <p><strong>b)</strong> Altura máxima: t = -b/(2a) = -20/(2×-5) = -20/-10 = 2s</p>
+                <p>h(2) = -5×4 + 20×2 = -20 + 40 = 20m</p>
+                <p><strong>c)</strong> Quando atinge o solo: -5t² + 20t = 0 → -5t(t - 4) = 0 → t = 0 ou t = 4s</p>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 7 - Resolução:</div>
+                <p>O lucro de uma empresa é L(x) = -x² + 10x - 16</p>
+                <p><strong>a)</strong> Lucro para x = 3: L(3) = -9 + 30 - 16 = 5</p>
+                <p><strong>b)</strong> Lucro para x = 6: L(6) = -36 + 60 - 16 = 8</p>
+                <p><strong>c)</strong> Quantidade para lucro máximo: x = -b/(2a) = -10/(2×-1) = -10/-2 = 5</p>
+                <p><strong>d)</strong> Lucro máximo: L(5) = -25 + 50 - 16 = 9</p>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 8 - Resolução:</div>
+                <p>Compare f(x) = 2x - 1 (afim) e g(x) = x² - 2x + 1 (quadrática)</p>
+                <p><strong>a)</strong> f(x) é uma: Função AFIM → RETA</p>
+                <p><strong>b)</strong> g(x) tem concavidade: a = 1 > 0 → Concavidade para CIMA</p>
+                <p><strong>c)</strong> Vértice de g(x): xv = -b/(2a) = -(-2)/(2×1) = 2/2 = 1</p>
+                <p>yv = g(1) = 1 - 2 + 1 = 0 → V = (1, 0)</p>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 9 - Resolução:</div>
+                <p>Determine se as funções são crescentes ou decrescentes:</p>
+                <p><strong>a)</strong> f(x) = 3x + 2 → a = 3 > 0 → CRESCENTE</p>
+                <p><strong>b)</strong> g(x) = -2x + 5 → a = -2 < 0 → DECRESCENTE</p>
+                <p><strong>c)</strong> h(x) = -x² + 4x → a = -1 < 0 → DECRESCENTE para x > xv</p>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 10 - Resolução:</div>
+                <p>Resolva a inequação: x² - 3x - 4 < 0</p>
+                <p><strong>Passo 1:</strong> Encontrar raízes: x² - 3x - 4 = 0</p>
+                <p>Δ = (-3)² - 4×1×(-4) = 9 + 16 = 25</p>
+                <p>x₁ = [3 + 5]/2 = 4, x₂ = [3 - 5]/2 = -1</p>
+                <p><strong>Passo 2:</strong> Como a > 0, a parábola tem concavidade para cima</p>
+                <p><strong>Passo 3:</strong> A inequação é negativa entre as raízes</p>
+                <p><strong>Resposta:</strong> -1 < x < 4</p>
+            </div>
+        </div>
+        
+        <!-- Painel de Definições -->
+        <div id="definicoes" class="content-panel">
+            <h2>Definições dos Tópicos</h2>
+            
+            <div class="definition-item">
+                <h3>Função Afim</h3>
+                <p>Uma função afim é da forma f(x) = ax + b, onde:</p>
+                <ul>
+                    <li><strong>a</strong> é o coeficiente angular (inclinação da reta)</li>
+                    <li><strong>b</strong> é o coeficiente linear (ponto onde a reta corta o eixo y)</li>
+                </ul>
+                <p>Exemplo: f(x) = 2x + 3</p>
+            </div>
+            
+            <div class="definition-item">
+                <h3>Função Quadrática</h3>
+                <p>Uma função quadrática é da forma f(x) = ax² + bx + c, onde:</p>
+                <ul>
+                    <li><strong>a</strong> determina a concavidade da parábola</li>
+                    <li><strong>b</strong> e <strong>c</strong> são coeficientes que influenciam a posição da parábola</li>
+                </ul>
+                <p>Exemplo: f(x) = x² - 4x + 3</p>
+            </div>
+            
+            <div class="definition-item">
+                <h3>Vértice da Parábola</h3>
+                <p>O vértice é o ponto de máximo ou mínimo da função quadrática:</p>
+                <p>V = (xv, yv) onde:</p>
+                <ul>
+                    <li>xv = -b/(2a)</li>
+                    <li>yv = f(xv)</li>
+                </ul>
+            </div>
+            
+            <div class="definition-item">
+                <h3>Concavidade</h3>
+                <p>Determina a "abertura" da parábola:</p>
+                <ul>
+                    <li>Se a > 0 → Concavidade para CIMA (forma de U)</li>
+                    <li>Se a < 0 → Concavidade para BAIXO (forma de ∩)</li>
+                </ul>
+            </div>
+            
+            <div class="definition-item">
+                <h3>Fórmula de Bhaskara</h3>
+                <p>Usada para encontrar as raízes de uma equação quadrática:</p>
+                <p>x = [-b ± √(b² - 4ac)]/(2a)</p>
+                <p>Onde Δ = b² - 4ac é o discriminante:</p>
+                <ul>
+                    <li>Δ > 0 → Duas raízes reais distintas</li>
+                    <li>Δ = 0 → Uma raiz real (raiz dupla)</li>
+                    <li>Δ < 0 → Nenhuma raiz real</li>
+                </ul>
+            </div>
+            
+            <div class="definition-item">
+                <h3>Sistema de Equações</h3>
+                <p>Conjunto de equações com as mesmas variáveis. A solução é o ponto que satisfaz todas as equações simultaneamente.</p>
+                <p>Exemplo: y = 2x + 1 e y = -x + 4</p>
+            </div>
+            
+            <div class="definition-item">
+                <h3>Inequação Quadrática</h3>
+                <p>Desigualdade envolvendo uma função quadrática. Para resolver:</p>
+                <ol>
+                    <li>Encontrar as raízes</li>
+                    <li>Verificar a concavidade</li>
+                    <li>Determinar os intervalos onde a inequação é verdadeira</li>
+                </ol>
+            </div>
+        </div>
+        
+        <!-- Painel de Bizus -->
+        <div id="bizu" class="content-panel">
+            <h2>Bizu dos Tópicos - Dicas Rápidas</h2>
+            
+            <div class="bizu-item">
+                <h3>Função Afim - Dica Visual</h3>
+                <p>a > 0 → Reta sobe (crescente) ↗</p>
+                <p>a < 0 → Reta desce (decrescente) ↘</p>
+                <p>b → Onde corta o eixo y</p>
+            </div>
+            
+            <div class="bizu-item">
+                <h3>Função Quadrática - Dica Visual</h3>
+                <p>a > 0 → Sorriso 😊 (concavidade para cima)</p>
+                <p>a < 0 → Carinha triste 😟 (concavidade para baixo)</p>
+            </div>
+            
+            <div class="bizu-item">
+                <h3>Vértice - Fórmula Fácil</h3>
+                <p>xv = -b/(2a) → "Menos b sobre 2a"</p>
+                <p>Para yv, basta calcular f(xv)</p>
+            </div>
+            
+            <div class="bizu-item">
+                <h3>Bhaskara - Ordem das Operações</h3>
+                <p>1º: Calcule Δ = b² - 4ac</p>
+                <p>2º: Se Δ ≥ 0, calcule √Δ</p>
+                <p>3º: Aplique x = [-b ± √Δ]/(2a)</p>
+            </div>
+            
+            <div class="bizu-item">
+                <h3>Interseção com Eixo Y</h3>
+                <p>SEMPRE é (0, c) para qualquer função quadrática!</p>
+                <p>Não precisa calcular, é direto!</p>
+            </div>
+            
+            <div class="bizu-item">
+                <h3>Problemas de Máximo/Mínimo</h3>
+                <p>Sempre use o VÉRTICE!</p>
+                <p>xv dá a quantidade para lucro máximo/custo mínimo</p>
+                <p>yv dá o valor máximo/mínimo</p>
+            </div>
+            
+            <div class="bizu-item">
+                <h3>Lançamento de Projéteis</h3>
+                <p>Altura máxima → Vértice</p>
+                <p>Tempo no ar → Raízes (quando altura = 0)</p>
+            </div>
+            
+            <div class="bizu-item">
+                <h3>Inequações Quadráticas</h3>
+                <p>a > 0 → Positiva fora das raízes, negativa entre</p>
+                <p>a < 0 → Negativa fora das raízes, positiva entre</p>
+            </div>
+        </div>
+        
+        <!-- Painel de Desenhos e Imagens -->
+        <div id="desenhos" class="content-panel">
+            <h2>Desenhos e Imagens Explicativos</h2>
+            
+            <div class="image-container">
+                <h3>Função Afim - Retas</h3>
+                <div class="coordinate-plane">
+                    <div class="axis x-axis"></div>
+                    <div class="axis y-axis"></div>
+                    <!-- Linha para f(x) = 2x + 1 -->
+                    <div class="function-line" style="width: 283px; top: 50%; left: 50%; transform: rotate(63.4deg);"></div>
+                    <!-- Pontos para f(x) = 2x + 1 -->
+                    <div class="function-point" style="top: 50%; left: 50%;"></div>
+                    <div class="function-point" style="top: 30%; left: 40%;"></div>
+                    <div class="function-point" style="top: 70%; left: 60%;"></div>
+                </div>
+                <p>Exemplo: f(x) = 2x + 1 (reta crescente)</p>
+            </div>
+            
+            <div class="image-container">
+                <h3>Função Quadrática - Parábolas</h3>
+                <div class="coordinate-plane">
+                    <div class="axis x-axis"></div>
+                    <div class="axis y-axis"></div>
+                    <!-- Pontos para f(x) = x² - 4x + 3 (forma de U) -->
+                    <div class="function-point" style="top: 70%; left: 20%;"></div>
+                    <div class="function-point" style="top: 50%; left: 30%;"></div>
+                    <div class="function-point" style="top: 30%; left: 40%;"></div>
+                    <div class="function-point" style="top: 20%; left: 50%;"></div>
+                    <div class="function-point" style="top: 30%; left: 60%;"></div>
+                    <div class="function-point" style="top: 50%; left: 70%;"></div>
+                    <div class="function-point" style="top: 70%; left: 80%;"></div>
+                </div>
+                <p>Exemplo: f(x) = x² - 4x + 3 (concavidade para cima)</p>
+            </div>
+            
+            <div class="image-container">
+                <h3>Comparação: Reta vs Parábola</h3>
+                <div class="coordinate-plane">
+                    <div class="axis x-axis"></div>
+                    <div class="axis y-axis"></div>
+                    <!-- Linha para f(x) = 2x - 1 -->
+                    <div class="function-line" style="width: 283px; top: 50%; left: 50%; transform: rotate(63.4deg); background-color: blue;"></div>
+                    <!-- Pontos para g(x) = x² - 2x + 1 -->
+                    <div class="function-point" style="top: 70%; left: 20%; background-color: red;"></div>
+                    <div class="function-point" style="top: 50%; left: 30%; background-color: red;"></div>
+                    <div class="function-point" style="top: 30%; left: 40%; background-color: red;"></div>
+                    <div class="function-point" style="top: 20%; left: 50%; background-color: red;"></div>
+                    <div class="function-point" style="top: 30%; left: 60%; background-color: red;"></div>
+                    <div class="function-point" style="top: 50%; left: 70%; background-color: red;"></div>
+                    <div class="function-point" style="top: 70%; left: 80%; background-color: red;"></div>
+                </div>
+                <p>Azul: f(x) = 2x - 1 (reta) | Vermelho: g(x) = x² - 2x + 1 (parábola)</p>
+            </div>
+            
+            <div class="image-container">
+                <h3>Vértice - Ponto de Mínimo</h3>
+                <div class="coordinate-plane">
+                    <div class="axis x-axis"></div>
+                    <div class="axis y-axis"></div>
+                    <!-- Pontos para f(x) = x² - 4x + 3 -->
+                    <div class="function-point" style="top: 70%; left: 20%;"></div>
+                    <div class="function-point" style="top: 50%; left: 30%;"></div>
+                    <div class="function-point" style="top: 30%; left: 40%;"></div>
+                    <div class="function-point" style="top: 20%; left: 50%; background-color: green;"></div> <!-- Vértice -->
+                    <div class="function-point" style="top: 30%; left: 60%;"></div>
+                    <div class="function-point" style="top: 50%; left: 70%;"></div>
+                    <div class="function-point" style="top: 70%; left: 80%;"></div>
+                </div>
+                <p>Vértice (ponto verde): V = (2, -1) - ponto mais baixo da parábola</p>
+            </div>
+            
+            <div class="formula-box">
+                <h3>Fórmulas Importantes</h3>
+                <p>Função Afim: f(x) = ax + b</p>
+                <p>Função Quadrática: f(x) = ax² + bx + c</p>
+                <p>Vértice: xv = -b/(2a), yv = f(xv)</p>
+                <p>Bhaskara: x = [-b ± √(b² - 4ac)]/(2a)</p>
+            </div>
+        </div>
+        
+        <!-- Painel de Simulado -->
+        <div id="simulado" class="content-panel">
+            <h2>Simulado Interativo com Resolução Passo a Passo</h2>
+            <p>Resolva as questões abaixo e veja a resolução detalhada ao lado!</p>
+            
+            <!-- Questão 1 -->
+            <div class="simulado-container">
+                <div class="simulado-question">
+                    <div class="question-number">Questão 1 - Função Afim (Táxi):</div>
+                    <p>Uma empresa de táxi cobra R$ <input type="number" id="q1a" value="5" min="0" style="width: 50px;"> de bandeirada mais R$ 
+                    <input type="number" id="q1b" value="2.5" step="0.1" min="0" style="width: 50px;"> por quilômetro rodado.</p>
+                    <p>a) Escreva a função custo: C(x) = <input type="text" id="q1c" style="width: 150px;" placeholder="ex: 2.5x + 5"></p>
+                    <p>b) Calcule o custo para <input type="number" id="q1d" value="10" min="0" style="width: 50px;"> km: R$ <input type="number" id="q1e" style="width: 70px;"></p>
+                    <p>c) Com R$ <input type="number" id="q1f" value="40" min="0" style="width: 50px;">, quantos km podem ser rodados? <input type="number" id="q1g" style="width: 50px;"> km</p>
+                    <button class="check-button" onclick="checkAnswer(1)">Verificar Resposta</button>
+                    <div id="result1" class="result"></div>
+                </div>
+                
+                <div class="resolucao-simulado">
+                    <div class="resolucao-titulo">📝 Resolução Passo a Passo:</div>
+                    <div class="passo-simulado"><strong>Passo 1:</strong> Identificar os valores fixos e variáveis</div>
+                    <div class="passo-simulado">Bandeirada (fixo): R$ 5,00 → coeficiente b</div>
+                    <div class="passo-simulado">Preço por km (variável): R$ 2,50 → coeficiente a</div>
+                    
+                    <div class="passo-simulado"><strong>Passo 2:</strong> Montar a função</div>
+                    <div class="passo-simulado">C(x) = 2,50x + 5,00</div>
+                    
+                    <div class="passo-simulado"><strong>Passo 3:</strong> Calcular custo para 10km</div>
+                    <div class="passo-simulado">C(10) = 2,50×10 + 5,00 = 25,00 + 5,00 = R$ 30,00</div>
+                    
+                    <div class="passo-simulado"><strong>Passo 4:</strong> Encontrar km para R$ 40,00</div>
+                    <div class="passo-simulado">40 = 2,50x + 5,00</div>
+                    <div class="passo-simulado">2,50x = 35,00</div>
+                    <div class="passo-simulado">x = 35,00 ÷ 2,50 = 14km</div>
+                    
+                    <div class="autismo-tip">
+                        💡 Dica: Sempre identifique o valor fixo (bandeirada) e o valor por unidade (preço por km)!
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Questão 2 -->
+            <div class="simulado-container">
+                <div class="simulado-question">
+                    <div class="question-number">Questão 2 - Sistema de Equações:</div>
+                    <p>Resolva o sistema: y = <input type="number" id="q2a" value="2" style="width: 40px;">x + <input type="number" id="q2b" value="1" style="width: 40px;"> e 
+                    y = <input type="number" id="q2c" value="-1" style="width: 40px;">x + <input type="number" id="q2d" value="4" style="width: 40px;"></p>
+                    <p>Solução: x = <input type="number" id="q2e" style="width: 50px;">, y = <input type="number" id="q2f" style="width: 50px;"></p>
+                    <button class="check-button" onclick="checkAnswer(2)">Verificar Resposta</button>
+                    <div id="result2" class="result"></div>
+                </div>
+                
+                <div class="resolucao-simulado">
+                    <div class="resolucao-titulo">📝 Resolução Passo a Passo:</div>
+                    <div class="passo-simulado"><strong>Passo 1:</strong> Igualar as duas equações</div>
+                    <div class="passo-simulado">2x + 1 = -x + 4</div>
+                    
+                    <div class="passo-simulado"><strong>Passo 2:</strong> Juntar os termos com x</div>
+                    <div class="passo-simulado">2x + x = 4 - 1</div>
+                    <div class="passo-simulado">3x = 3</div>
+                    
+                    <div class="passo-simulado"><strong>Passo 3:</strong> Encontrar x</div>
+                    <div class="passo-simulado">x = 3 ÷ 3 = 1</div>
+                    
+                    <div class="passo-simulado"><strong>Passo 4:</strong> Substituir x em qualquer equação</div>
+                    <div class="passo-simulado">y = 2×1 + 1 = 3</div>
+                    <div class="passo-simulado">ou y = -1 + 4 = 3</div>
+                    
+                    <div class="passo-simulado"><strong>Passo 5:</strong> Escrever a solução</div>
+                    <div class="passo-simulado">Solução: (1, 3)</div>
+                    
+                    <div class="autismo-tip">
+                        💡 Dica: A solução é o ponto onde as duas retas se encontram no gráfico!
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Questão 3 -->
+            <div class="simulado-container">
+                <div class="simulado-question">
+                    <div class="question-number">Questão 3 - Função Quadrática Básica:</div>
+                    <p>Dada f(x) = x² - <input type="number" id="q3a" value="4" style="width: 40px;">x + <input type="number" id="q3b" value="3" style="width: 40px;">, calcule:</p>
+                    <p>a) f(0) = <input type="number" id="q3c" style="width: 50px;"></p>
+                    <p>b) f(2) = <input type="number" id="q3d" style="width: 50px;"></p>
+                    <p>c) f(-1) = <input type="number" id="q3e" style="width: 50px;"></p>
+                    <button class="check-button" onclick="checkAnswer(3)">Verificar Resposta</button>
+                    <div id="result3" class="result"></div>
+                </div>
+                
+                <div class="resolucao-simulado">
+                    <div class="resolucao-titulo">📝 Resolução Passo a Passo:</div>
+                    <div class="passo-simulado"><strong>Passo 1:</strong> Identificar a função</div>
+                    <div class="passo-simulado">f(x) = x² - 4x + 3</div>
+                    
+                    <div class="passo-simulado"><strong>Passo 2:</strong> Calcular f(0)</div>
+                    <div class="passo-simulado">f(0) = 0² - 4×0 + 3 = 0 - 0 + 3 = 3</div>
+                    
+                    <div class="passo-simulado"><strong>Passo 3:</strong> Calcular f(2)</div>
+                    <div class="passo-simulado">f(2) = 2² - 4×2 + 3 = 4 - 8 + 3 = -1</div>
+                    
+                    <div class="passo-simulado"><strong>Passo 4:</strong> Calcular f(-1)</div>
+                    <div class="passo-simulado">f(-1) = (-1)² - 4×(-1) + 3 = 1 + 4 + 3 = 8</div>
+                    
+                    <div class="passo-simulado"><strong>Resposta:</strong> f(0)=3, f(2)=-1, f(-1)=8</div>
+                    
+                    <div class="autismo-tip">
+                        💡 Dica: Comece sempre por f(0) - é o cálculo mais fácil!
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Questão 4 -->
+            <div class="simulado-container">
+                <div class="simulado-question quadratic-simulado">
+                    <div class="question-number">Questão 4 - Vértice e Concavidade:</div>
+                    <p>Para f(x) = <input type="number" id="q4a" value="1" style="width: 40px;">x² - <input type="number" id="q4b" value="4" style="width: 40px;">x + <input type="number" id="q4c" value="3" style="width: 40px;">, determine:</p>
+                    <p>a) Concavidade: 
+                        <select id="q4d">
+                            <option value="">Selecione</option>
+                            <option value="cima">Para cima</option>
+                            <option value="baixo">Para baixo</option>
+                        </select>
+                    </p>
+                    <p>b) Vértice: V = (<input type="number" id="q4e" style="width: 50px;">, <input type="number" id="q4f" style="width: 50px;">)</p>
+                    <p>c) Interseção com eixo y: (<input type="number" id="q4g" style="width: 50px;">, <input type="number" id="q4h" style="width: 50px;">)</p>
+                    <button class="check-button" onclick="checkAnswer(4)">Verificar Resposta</button>
+                    <div id="result4" class="result"></div>
+                </div>
+                
+                <div class="resolucao-simulado">
+                    <div class="resolucao-titulo">📝 Resolução Passo a Passo:</div>
+                    <div class="passo-simulado"><strong>Passo 1:</strong> Identificar coeficientes</div>
+                    <div class="passo-simulado">a = 1, b = -4, c = 3</div>
+                    
+                    <div class="passo-simulado"><strong>Passo 2:</strong> Concavidade</div>
+                    <div class="passo-simulado">a = 1 > 0 → Concavidade para CIMA</div>
+                    
+                    <div class="passo-simulado"><strong>Passo 3:</strong> Calcular vértice</div>
+                    <div class="passo-simulado">xv = -b ÷ (2a) = -(-4) ÷ (2×1) = 4 ÷ 2 = 2</div>
+                    <div class="passo-simulado">yv = f(2) = 2² - 4×2 + 3 = 4 - 8 + 3 = -1</div>
+                    <div class="passo-simulado">V = (2, -1)</div>
+                    
+                    <div class="passo-simulado"><strong>Passo 4:</strong> Interseção com eixo y</div>
+                    <div class="passo-simulado">Sempre é (0, c) = (0, 3)</div>
+                    
+                    <div class="autismo-tip">
+                        💡 Dica: a > 0 = sorriso 😊 | a < 0 = carinha triste 😟
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Questão 5 -->
+            <div class="simulado-container">
+                <div class="simulado-question quadratic-simulado">
+                    <div class="question-number">Questão 5 - Fórmula de Bhaskara:</div>
+                    <p>Para f(x) = <input type="number" id="q5a" value="1" style="width: 40px;">x² - <input type="number" id="q5b" value="5" style="width: 40px;">x + <input type="number" id="q5c" value="6" style="width: 40px;">, encontre as raízes:</p>
+                    <p>a) Δ = <input type="number" id="q5d" style="width: 50px;"></p>
+                    <p>b) x₁ = <input type="number" id="q5e" style="width: 50px;"></p>
+                    <p>c) x₂ = <input type="number" id="q5f" style="width: 50px;"></p>
+                    <button class="check-button" onclick="checkAnswer(5)">Verificar Resposta</button>
+                    <div id="result5" class="result"></div>
+                </div>
+                
+                <div class="resolucao-simulado">
+                    <div class="resolucao-titulo">📝 Resolução Passo a Passo:</div>
+                    <div class="passo-simulado"><strong>Passo 1:</strong> Identificar coeficientes</div>
+                    <div class="passo-simulado">a = 1, b = -5, c = 6</div>
+                    
+                    <div class="passo-simulado"><strong>Passo 2:</strong> Calcular Δ (delta)</div>
+                    <div class="passo-simulado">Δ = b² - 4ac</div>
+                    <div class="passo-simulado">Δ = (-5)² - 4×1×6 = 25 - 24 = 1</div>
+                    
+                    <div class="passo-simulado"><strong>Passo 3:</strong> Calcular √Δ</div>
+                    <div class="passo-simulado">√Δ = √1 = 1</div>
+                    
+                    <div class="passo-simulado"><strong>Passo 4:</strong> Aplicar fórmula de Bhaskara</div>
+                    <div class="passo-simulado">x = [-b ± √Δ] ÷ (2a)</div>
+                    <div class="passo-simulado">x₁ = [5 + 1] ÷ 2 = 6 ÷ 2 = 3</div>
+                    <div class="passo-simulado">x₂ = [5 - 1] ÷ 2 = 4 ÷ 2 = 2</div>
+                    
+                    <div class="autismo-tip">
+                        💡 Dica: Sempre calcule Δ primeiro para saber quantas raízes existem!
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Questão 6 -->
+            <div class="simulado-container">
+                <div class="simulado-question quadratic-simulado">
+                    <div class="question-number">Questão 6 - Problema de Lançamento:</div>
+                    <p>Um objeto é lançado e sua altura é h(t) = -<input type="number" id="q6a" value="5" style="width: 40px;">t² + <input type="number" id="q6b" value="20" style="width: 40px;">t</p>
+                    <p>a) Altura em t = <input type="number" id="q6c" value="1" style="width: 40px;">s: <input type="number" id="q6d" style="width: 50px;"> metros</p>
+                    <p>b) Altura máxima: <input type="number" id="q6e" style="width: 50px;"> metros em t = <input type="number" id="q6f" style="width: 50px;">s</p>
+                    <p>c) Quando atinge o solo: t = <input type="number" id="q6g" style="width: 50px;"> segundos</p>
+                    <button class="check-button" onclick="checkAnswer(6)">Verificar Resposta</button>
+                    <div id="result6" class="result"></div>
+                </div>
+                
+                <div class="resolucao-simulado">
+                    <div class="resolucao-titulo">📝 Resolução Passo a Passo:</div>
+                    <div class="passo-simulado"><strong>Passo 1:</strong> Identificar função</div>
+                    <div class="passo-simulado">h(t) = -5t² + 20t</div>
+                    <div class="passo-simulado">a = -5, b = 20, c = 0</div>
+                    
+                    <div class="passo-simulado"><strong>Passo 2:</strong> Altura em t=1s</div>
+                    <div class="passo-simulado">h(1) = -5×1² + 20×1 = -5 + 20 = 15m</div>
+                    
+                    <div class="passo-simulado"><strong>Passo 3:</strong> Altura máxima (vértice)</div>
+                    <div class="passo-simulado">t = -b ÷ (2a) = -20 ÷ (2×-5) = -20 ÷ -10 = 2s</div>
+                    <div class="passo-simulado">h(2) = -5×4 + 20×2 = -20 + 40 = 20m</div>
+                    
+                    <div class="passo-simulado"><strong>Passo 4:</strong> Quando atinge o solo (h=0)</div>
+                    <div class="passo-simulado">-5t² + 20t = 0</div>
+                    <div class="passo-simulado">-5t(t - 4) = 0</div>
+                    <div class="passo-simulado">t = 0 (lançamento) ou t = 4s (solo)</div>
+                    
+                    <div class="autismo-tip">
+                        💡 Dica: Em problemas de lançamento, o vértice dá a altura máxima!
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Questão 7 -->
+            <div class="simulado-container">
+                <div class="simulado-question quadratic-simulado">
+                    <div class="question-number">Questão 7 - Problema de Lucro:</div>
+                    <p>O lucro de uma empresa é L(x) = -<input type="number" id="q7a" value="1" style="width: 40px;">x² + <input type="number" id="q7b" value="10" style="width: 40px;">x - <input type="number" id="q7c" value="16" style="width: 40px;"></p>
+                    <p>a) Lucro para x = <input type="number" id="q7d" value="3" style="width: 40px;">: R$ <input type="number" id="q7e" style="width: 50px;"></p>
+                    <p>b) Lucro para x = <input type="number" id="q7f" value="6" style="width: 40px;">: R$ <input type="number" id="q7g" style="width: 50px;"></p>
+                    <p>c) Quantidade para lucro máximo: x = <input type="number" id="q7h" style="width: 50px;"></p>
+                    <p>d) Lucro máximo: R$ <input type="number" id="q7i" style="width: 50px;"></p>
+                    <button class="check-button" onclick="checkAnswer(7)">Verificar Resposta</button>
+                    <div id="result7" class="result"></div>
+                </div>
+                
+                <div class="resolucao-simulado">
+                    <div class="resolucao-titulo">📝 Resolução Passo a Passo:</div>
+                    <div class="passo-simulado"><strong>Passo 1:</strong> Identificar função</div>
+                    <div class="passo-simulado">L(x) = -x² + 10x - 16</div>
+                    <div class="passo-simulado">a = -1, b = 10, c = -16</div>
+                    
+                    <div class="passo-simulado"><strong>Passo 2:</strong> Lucro para x=3</div>
+                    <div class="passo-simulado">L(3) = -9 + 30 - 16 = 5</div>
+                    
+                    <div class="passo-simulado"><strong>Passo 3:</strong> Lucro para x=6</div>
+                    <div class="passo-simulado">L(6) = -36 + 60 - 16 = 8</div>
+                    
+                    <div class="passo-simulado"><strong>Passo 4:</strong> Quantidade para lucro máximo (vértice)</div>
+                    <div class="passo-simulado">x = -b ÷ (2a) = -10 ÷ (2×-1) = -10 ÷ -2 = 5</div>
+                    
+                    <div class="passo-simulado"><strong>Passo 5:</strong> Lucro máximo</div>
+                    <div class="passo-simulado">L(5) = -25 + 50 - 16 = 9</div>
+                    
+                    <div class="autismo-tip">
+                        💡 Dica: Em problemas de lucro, o vértice dá o lucro máximo!
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Questão 8 -->
+            <div class="simulado-container">
+                <div class="simulado-question quadratic-simulado">
+                    <div class="question-number">Questão 8 - Comparação de Funções:</div>
+                    <p>Compare f(x) = <input type="number" id="q8a" value="2" style="width: 40px;">x - <input type="number" id="q8b" value="1" style="width: 40px;"> (afim) e 
+                    g(x) = <input type="number" id="q8c" value="1" style="width: 40px;">x² - <input type="number" id="q8d" value="2" style="width: 40px;">x + <input type="number" id="q8e" value="1" style="width: 40px;"> (quadrática)</p>
+                    <p>a) f(x) é uma: 
+                        <select id="q8f">
+                            <option value="">Selecione</option>
+                            <option value="reta">Reta</option>
+                            <option value="parabola">Parábola</option>
+                        </select>
+                    </p>
+                    <p>b) g(x) tem concavidade: 
+                        <select id="q8g">
+                            <option value="">Selecione</option>
+                            <option value="cima">Para cima</option>
+                            <option value="baixo">Para baixo</option>
+                        </select>
+                    </p>
+                    <p>c) Vértice de g(x): V = (<input type="number" id="q8h" style="width: 50px;">, <input type="number" id="q8i" style="width: 50px;">)</p>
+                    <button class="check-button" onclick="checkAnswer(8)">Verificar Resposta</button>
+                    <div id="result8" class="result"></div>
+                </div>
+                
+                <div class="resolucao-simulado">
+                    <div class="resolucao-titulo">📝 Resolução Passo a Passo:</div>
+                    <div class="passo-simulado"><strong>Passo 1:</strong> Analisar f(x)</div>
+                    <div class="passo-simulado">f(x) = 2x - 1 → grau 1 → Função AFIM → RETA</div>
+                    
+                    <div class="passo-simulado"><strong>Passo 2:</strong> Analisar g(x)</div>
+                    <div class="passo-simulado">g(x) = x² - 2x + 1 → grau 2 → Função QUADRÁTICA → PARÁBOLA</div>
+                    
+                    <div class="passo-simulado"><strong>Passo 3:</strong> Concavidade de g(x)</div>
+                    <div class="passo-simulado">a = 1 > 0 → Concavidade para CIMA</div>
+                    
+                    <div class="passo-simulado"><strong>Passo 4:</strong> Vértice de g(x)</div>
+                    <div class="passo-simulado">xv = -b ÷ (2a) = -(-2) ÷ (2×1) = 2 ÷ 2 = 1</div>
+                    <div class="passo-simulado">yv = g(1) = 1 - 2 + 1 = 0</div>
+                    <div class="passo-simulado">V = (1, 0)</div>
+                    
+                    <div class="autismo-tip">
+                        💡 Dica: Grau 1 = reta | Grau 2 = parábola | a > 0 = sorriso 😊
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        
+        <!-- Painel de Explicação para Autistas -->
+        <div id="autismo" class="content-panel">
+            <h2>Explicação Passo a Passo para Jovens Autistas</h2>
+            
+            <div class="autismo-item">
+                <div class="autismo-title">🎯 O que são Funções?</div>
+                <div class="autismo-step">Funções são como máquinas que transformam números em outros números</div>
+                <div class="autismo-step">Você coloca um número (x) e a função devolve outro número (f(x))</div>
+                <div class="autismo-example">
+                    <strong>Exemplo:</strong> f(x) = 2x + 1<br>
+                    Se x = 3 → f(3) = 2×3 + 1 = 7<br>
+                    A função transformou 3 em 7
+                </div>
+            </div>
+            
+            <div class="autismo-item">
+                <div class="autismo-title">📈 Função Afim (Reta)</div>
+                <div class="autismo-step">Forma: f(x) = ax + b</div>
+                <div class="autismo-step">a = inclinação (se a > 0, sobe; se a < 0, desce)</div>
+                <div class="autismo-step">b = onde corta o eixo y</div>
+                
+                <div class="autismo-visual">
+                    <div class="coordinate-plane">
+                        <div class="axis x-axis"></div>
+                        <div class="axis y-axis"></div>
+                        <!-- Linha para f(x) = 2x + 1 -->
+                        <div class="function-line" style="width: 283px; top: 50%; left: 50%; transform: rotate(63.4deg);"></div>
+                        <!-- Ponto onde corta eixo y -->
+                        <div class="function-point" style="top: 50%; left: 50%; background-color: green;"></div>
+                    </div>
+                    <p>Exemplo: f(x) = 2x + 1 (reta que sobe)</p>
+                </div>
+                
+                <div class="autismo-tip">
+                    💡 Dica: Pense em "a" como a "força" que faz a reta subir ou descer
+                </div>
+            </div>
+            
+            <div class="autismo-item">
+                <div class="autismo-title">📊 Função Quadrática (Parábola)</div>
+                <div class="autismo-step">Forma: f(x) = ax² + bx + c</div>
+                <div class="autismo-step">a > 0 → forma de U (sorriso) 😊</div>
+                <div class="autismo-step">a < 0 → forma de ∩ (triste) 😟</div>
+                
+                <div class="autismo-visual">
+                    <div class="coordinate-plane">
+                        <div class="axis x-axis"></div>
+                        <div class="axis y-axis"></div>
+                        <!-- Pontos para f(x) = x² - 4x + 3 (forma de U) -->
+                        <div class="function-point" style="top: 70%; left: 20%;"></div>
+                        <div class="function-point" style="top: 50%; left: 30%;"></div>
+                        <div class="function-point" style="top: 30%; left: 40%;"></div>
+                        <div class="function-point" style="top: 20%; left: 50%;"></div>
+                        <div class="function-point" style="top: 30%; left: 60%;"></div>
+                        <div class="function-point" style="top: 50%; left: 70%;"></div>
+                        <div class="function-point" style="top: 70%; left: 80%;"></div>
+                    </div>
+                    <p>Exemplo: f(x) = x² - 4x + 3 (sorriso)</p>
+                </div>
+            </div>
+            
+            <div class="autismo-item">
+                <div class="autismo-title">🎪 Vértice - O Ponto Especial</div>
+                <div class="autismo-step">É o ponto mais alto ou mais baixo da parábola</div>
+                <div class="autismo-step">Para encontrar: xv = -b ÷ (2a)</div>
+                <div class="autismo-step">Depois calcule yv = f(xv)</div>
+                
+                <div class="autismo-example">
+                    <strong>Exemplo:</strong> f(x) = x² - 4x + 3<br>
+                    a = 1, b = -4<br>
+                    xv = -(-4) ÷ (2×1) = 4 ÷ 2 = 2<br>
+                    yv = f(2) = 2² - 4×2 + 3 = 4 - 8 + 3 = -1<br>
+                    Vértice: (2, -1)
+                </div>
+                
+                <div class="autismo-tip">
+                    💡 Dica: O vértice é como o "nariz" da parábola - o ponto mais saliente!
+                </div>
+            </div>
+            
+            <div class="autismo-item">
+                <div class="autismo-title">🔍 Raízes - Onde Toca o Eixo X</div>
+                <div class="autismo-step">São os valores de x onde f(x) = 0</div>
+                <div class="autismo-step">Usamos a Fórmula de Bhaskara para encontrar</div>
+                
+                <div class="autismo-example">
+                    <strong>Fórmula de Bhaskara:</strong><br>
+                    x = [-b ± √(b² - 4ac)] ÷ (2a)<br><br>
+                    
+                    <strong>Exemplo:</strong> f(x) = x² - 5x + 6<br>
+                    a = 1, b = -5, c = 6<br>
+                    Δ = b² - 4ac = (-5)² - 4×1×6 = 25 - 24 = 1<br>
+                    x = [5 ± √1] ÷ 2 = [5 ± 1] ÷ 2<br>
+                    x₁ = (5 + 1) ÷ 2 = 3, x₂ = (5 - 1) ÷ 2 = 2
+                </div>
+            </div>
+            
+            <div class="autismo-item">
+                <div class="autismo-title">🔄 Sistema de Equações</div>
+                <div class="autismo-step">São duas funções que se encontram em um ponto</div>
+                <div class="autismo-step">Para encontrar esse ponto, igualamos as duas funções</div>
+                
+                <div class="autismo-example">
+                    <strong>Exemplo:</strong> y = 2x + 1 e y = -x + 4<br>
+                    Igualamos: 2x + 1 = -x + 4<br>
+                    2x + x = 4 - 1<br>
+                    3x = 3 → x = 1<br>
+                    y = 2×1 + 1 = 3<br>
+                    Ponto de encontro: (1, 3)
+                </div>
+                
+                <div class="autismo-tip">
+                    💡 Dica: É como encontrar onde duas pessoas se encontram - ambas estão no mesmo lugar ao mesmo tempo!
+                </div>
+            </div>
+            
+            <div class="autismo-item">
+                <div class="autismo-title">📋 Tabela de Resumo</div>
+                <table class="autismo-table">
+                    <tr>
+                        <th>Conceito</th>
+                        <th>Função Afim</th>
+                        <th>Função Quadrática</th>
+                    </tr>
+                    <tr>
+                        <td>Forma</td>
+                        <td>f(x) = ax + b</td>
+                        <td>f(x) = ax² + bx + c</td>
+                    </tr>
+                    <tr>
+                        <td>Gráfico</td>
+                        <td>Reta</td>
+                        <td>Parábola</td>
+                    </tr>
+                    <tr>
+                        <td>a > 0</td>
+                        <td>Reta sobe ↗</td>
+                        <td>Sorriso 😊</td>
+                    </tr>
+                    <tr>
+                        <td>a < 0</td>
+                        <td>Reta desce ↘</td>
+                        <td>Triste 😟</td>
+                    </tr>
+                    <tr>
+                        <td>Pontos especiais</td>
+                        <td>Corta eixo y em (0, b)</td>
+                        <td>Vértice e raízes</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <div class="autismo-item">
+                <div class="autismo-title">🎮 Dicas para Resolver Problemas</div>
+                <div class="autismo-step">1. Identifique se é função afim ou quadrática</div>
+                <div class="autismo-step">2. Para afim: use f(x) = ax + b</div>
+                <div class="autismo-step">3. Para quadrática: encontre vértice e raízes</div>
+                <div class="autismo-step">4. Em problemas reais: identifique o que é fixo e o que varia</div>
+                
+                <div class="autismo-example">
+                    <strong>Problema do táxi:</strong><br>
+                    Bandeirada: valor fixo (R$ 5,00) → b<br>
+                    Preço por km: valor variável (R$ 2,50) → a<br>
+                    Função: C(x) = 2,50x + 5,00
+                </div>
+            </div>
+        </div>
+        
+        <!-- Prova Original -->
+        <div id="prova-original">
+            <h2>Prova - 10 Questões</h2>
+            
+            <div class="question">
+                <div class="question-number">Questão 1:</div>
+                <p>Uma empresa de táxi cobra R$ 5,00 de bandeirada mais R$ 2,50 por quilômetro rodado.</p>
+                <p>a) Escreva a função que representa o custo de uma corrida de x quilômetros.</p>
+                <p>b) Qual o custo de uma corrida de 10 km?</p>
+                <p>c) Com R$ 40,00, quantos quilômetros podem ser rodados?</p>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 2:</div>
+                <p>Resolva o sistema de equações:</p>
+                <p>y = 2x + 1</p>
+                <p>y = -x + 4</p>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 3:</div>
+                <p>Dada a função f(x) = x² - 4x + 3, calcule:</p>
+                <p>a) f(0)</p>
+                <p>b) f(2)</p>
+                <p>c) f(-1)</p>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 4:</div>
+                <p>Para a função f(x) = x² - 4x + 3, determine:</p>
+                <p>a) A concavidade</p>
+                <p>b) As coordenadas do vértice</p>
+                <p>c) O ponto de interseção com o eixo y</p>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 5:</div>
+                <p>Para a função f(x) = x² - 5x + 6, encontre as raízes usando a fórmula de Bhaskara.</p>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 6:</div>
+                <p>Um objeto é lançado e sua altura em metros é dada por h(t) = -5t² + 20t, onde t é o tempo em segundos.</p>
+                <p>a) Qual a altura do objeto em t = 1 segundo?</p>
+                <p>b) Qual a altura máxima atingida pelo objeto e em que instante isso ocorre?</p>
+                <p>c) Em que instante o objeto atinge o solo?</p>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 7:</div>
+                <p>O lucro de uma empresa é dado por L(x) = -x² + 10x - 16, onde x é a quantidade vendida.</p>
+                <p>a) Qual o lucro para x = 3?</p>
+                <p>b) Qual o lucro para x = 6?</p>
+                <p>c) Qual a quantidade que maximiza o lucro?</p>
+                <p>d) Qual o lucro máximo?</p>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 8:</div>
+                <p>Compare as funções f(x) = 2x - 1 (afim) e g(x) = x² - 2x + 1 (quadrática):</p>
+                <p>a) Que tipo de gráfico cada uma representa?</p>
+                <p>b) Qual a concavidade de g(x)?</p>
+                <p>c) Quais as coordenadas do vértice de g(x)?</p>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 9:</div>
+                <p>Determine se as seguintes funções são crescentes ou decrescentes:</p>
+                <p>a) f(x) = 3x + 2</p>
+                <p>b) g(x) = -2x + 5</p>
+                <p>c) h(x) = -x² + 4x</p>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 10:</div>
+                <p>Resolva a inequação: x² - 3x - 4 < 0</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Função para alternar entre os painéis
+        function togglePanel(panelId) {
+            // Esconde todos os painéis
+            const panels = document.querySelectorAll('.content-panel');
+            panels.forEach(panel => {
+                panel.classList.remove('active');
+            });
+            
+            // Mostra o painel selecionado
+            document.getElementById(panelId).classList.add('active');
+            
+            // Se for o simulado ou autismo, esconde a prova original
+            if(panelId === 'simulado' || panelId === 'autismo') {
+                document.getElementById('prova-original').style.display = 'none';
+            } else {
+                document.getElementById('prova-original').style.display = 'block';
+            }
+        }
+        
+        // Função para verificar respostas no simulado
+        function checkAnswer(questionNumber) {
+            let resultElement = document.getElementById('result' + questionNumber);
+            
+            switch(questionNumber) {
+                case 1:
+                    let bandeirada = parseFloat(document.getElementById('q1a').value);
+                    let porKm = parseFloat(document.getElementById('q1b').value);
+                    let km = parseInt(document.getElementById('q1d').value);
+                    let dinheiro = parseFloat(document.getElementById('q1f').value);
+                    
+                    let funcaoEsperada = porKm + "x + " + bandeirada;
+                    let funcaoDigitada = document.getElementById('q1c').value;
+                    
+                    let custo = porKm * km + bandeirada;
+                    let kmComDinheiro = (dinheiro - bandeirada) / porKm;
+                    
+                    let acertos = 0;
+                    let total = 3;
+                    
+                    if (funcaoDigitada.replace(/\s/g, '') === funcaoEsperada.replace(/\s/g, '')) {
+                        acertos++;
+                    }
+                    
+                    if (parseFloat(document.getElementById('q1e').value) === custo) {
+                        acertos++;
+                    }
+                    
+                    if (parseFloat(document.getElementById('q1g').value) === kmComDinheiro) {
+                        acertos++;
+                    }
+                    
+                    if (acertos === total) {
+                        resultElement.innerHTML = 'Parabéns! Todas as respostas corretas!';
+                        resultElement.className = 'result correct';
+                    } else {
+                        resultElement.innerHTML = `Você acertou ${acertos} de ${total}. Respostas: C(x)=${funcaoEsperada}, C(${km})=R$${custo.toFixed(2)}, ${kmComDinheiro}km`;
+                        resultElement.className = 'result incorrect';
+                    }
+                    break;
+                    
+                case 2:
+                    let a1 = parseInt(document.getElementById('q2a').value);
+                    let b1 = parseInt(document.getElementById('q2b').value);
+                    let a2 = parseInt(document.getElementById('q2c').value);
+                    let b2 = parseInt(document.getElementById('q2d').value);
+                    
+                    // Resolver sistema: a1*x + b1 = a2*x + b2
+                    let x = (b2 - b1) / (a1 - a2);
+                    let y = a1 * x + b1;
+                    
+                    let xDigitado = parseFloat(document.getElementById('q2e').value);
+                    let yDigitado = parseFloat(document.getElementById('q2f').value);
+                    
+                    if (Math.abs(xDigitado - x) < 0.1 && Math.abs(yDigitado - y) < 0.1) {
+                        resultElement.innerHTML = 'Correto! Solução: (' + x + ', ' + y + ')';
+                        resultElement.className = 'result correct';
+                    } else {
+                        resultElement.innerHTML = 'Resposta correta: x=' + x + ', y=' + y;
+                        resultElement.className = 'result incorrect';
+                    }
+                    break;
+                    
+                case 3:
+                    let coefB = parseInt(document.getElementById('q3a').value);
+                    let coefC = parseInt(document.getElementById('q3b').value);
+                    
+                    let f0 = coefC;
+                    let f2 = 4 - 2*coefB + coefC;
+                    let fMenos1 = 1 + coefB + coefC;
+                    
+                    let resp0 = parseFloat(document.getElementById('q3c').value);
+                    let resp2 = parseFloat(document.getElementById('q3d').value);
+                    let respMenos1 = parseFloat(document.getElementById('q3e').value);
+                    
+                    let acertos3 = 0;
+                    if (resp0 === f0) acertos3++;
+                    if (resp2 === f2) acertos3++;
+                    if (respMenos1 === fMenos1) acertos3++;
+                    
+                    if (acertos3 === 3) {
+                        resultElement.innerHTML = 'Parabéns! Todos os valores corretos!';
+                        resultElement.className = 'result correct';
+                    } else {
+                        resultElement.innerHTML = `Respostas: f(0)=${f0}, f(2)=${f2}, f(-1)=${fMenos1}`;
+                        resultElement.className = 'result incorrect';
+                    }
+                    break;
+                    
+                case 4:
+                    let a4 = parseInt(document.getElementById('q4a').value);
+                    let b4 = parseInt(document.getElementById('q4b').value);
+                    let c4 = parseInt(document.getElementById('q4c').value);
+                    
+                    let concavidadeCorreta = a4 > 0 ? "cima" : "baixo";
+                    let concavidadeDigitada = document.getElementById('q4d').value;
+                    
+                    let xv4 = -b4 / (2 * a4);
+                    let yv4 = a4 * xv4 * xv4 + b4 * xv4 + c4;
+                    
+                    let xvDigitado = parseFloat(document.getElementById('q4e').value);
+                    let yvDigitado = parseFloat(document.getElementById('q4f').value);
+                    let interYx = 0;
+                    let interYy = c4;
+                    
+                    let interYxDigitado = parseFloat(document.getElementById('q4g').value);
+                    let interYyDigitado = parseFloat(document.getElementById('q4h').value);
+                    
+                    let acertos4 = 0;
+                    if (concavidadeDigitada === concavidadeCorreta) acertos4++;
+                    if (Math.abs(xvDigitado - xv4) < 0.1) acertos4++;
+                    if (Math.abs(yvDigitado - yv4) < 0.1) acertos4++;
+                    if (interYxDigitado === 0 && interYyDigitado === c4) acertos4++;
+                    
+                    if (acertos4 === 4) {
+                        resultElement.innerHTML = 'Excelente! Todas as respostas corretas!';
+                        resultElement.className = 'result correct';
+                    } else {
+                        resultElement.innerHTML = `Respostas: Concavidade=${concavidadeCorreta}, V=(${xv4}, ${yv4}), Interseção Y=(0, ${c4})`;
+                        resultElement.className = 'result incorrect';
+                    }
+                    break;
+                    
+                case 5:
+                    let a5 = parseInt(document.getElementById('q5a').value);
+                    let b5 = parseInt(document.getElementById('q5b').value);
+                    let c5 = parseInt(document.getElementById('q5c').value);
+                    
+                    let delta = b5 * b5 - 4 * a5 * c5;
+                    let x1 = (-b5 + Math.sqrt(delta)) / (2 * a5);
+                    let x2 = (-b5 - Math.sqrt(delta)) / (2 * a5);
+                    
+                    let deltaDigitado = parseFloat(document.getElementById('q5d').value);
+                    let x1Digitado = parseFloat(document.getElementById('q5e').value);
+                    let x2Digitado = parseFloat(document.getElementById('q5f').value);
+                    
+                    let acertos5 = 0;
+                    if (Math.abs(deltaDigitado - delta) < 0.1) acertos5++;
+                    if (Math.abs(x1Digitado - x1) < 0.1) acertos5++;
+                    if (Math.abs(x2Digitado - x2) < 0.1) acertos5++;
+                    
+                    if (acertos5 === 3) {
+                        resultElement.innerHTML = 'Parabéns! Bhaskara dominado!';
+                        resultElement.className = 'result correct';
+                    } else {
+                        resultElement.innerHTML = `Respostas: Δ=${delta}, x₁=${x1.toFixed(2)}, x₂=${x2.toFixed(2)}`;
+                        resultElement.className = 'result incorrect';
+                    }
+                    break;
+                    
+                case 6:
+                    let a6 = parseInt(document.getElementById('q6a').value);
+                    let b6 = parseInt(document.getElementById('q6b').value);
+                    let tempo = parseInt(document.getElementById('q6c').value);
+                    
+                    let alturaTempo = -a6 * tempo * tempo + b6 * tempo;
+                    let tempoMaximo = -b6 / (2 * -a6);
+                    let alturaMaxima = -a6 * tempoMaximo * tempoMaximo + b6 * tempoMaximo;
+                    let tempoSolo = b6 / a6;
+                    
+                    let alturaDigitada = parseFloat(document.getElementById('q6d').value);
+                    let alturaMaxDigitada = parseFloat(document.getElementById('q6e').value);
+                    let tempoMaxDigitado = parseFloat(document.getElementById('q6f').value);
+                    let tempoSoloDigitado = parseFloat(document.getElementById('q6g').value);
+                    
+                    let acertos6 = 0;
+                    if (Math.abs(alturaDigitada - alturaTempo) < 0.1) acertos6++;
+                    if (Math.abs(alturaMaxDigitada - alturaMaxima) < 0.1) acertos6++;
+                    if (Math.abs(tempoMaxDigitado - tempoMaximo) < 0.1) acertos6++;
+                    if (Math.abs(tempoSoloDigitado - tempoSolo) < 0.1) acertos6++;
+                    
+                    if (acertos6 === 4) {
+                        resultElement.innerHTML = 'Ótimo! Problema de lançamento resolvido!';
+                        resultElement.className = 'result correct';
+                    } else {
+                        resultElement.innerHTML = `Respostas: h(${tempo})=${alturaTempo}m, Altura máxima=${alturaMaxima.toFixed(1)}m em t=${tempoMaximo}s, Atinge solo em t=${tempoSolo}s`;
+                        resultElement.className = 'result incorrect';
+                    }
+                    break;
+                    
+                case 7:
+                    let a7 = parseInt(document.getElementById('q7a').value);
+                    let b7 = parseInt(document.getElementById('q7b').value);
+                    let c7 = parseInt(document.getElementById('q7c').value);
+                    let x7a = parseInt(document.getElementById('q7d').value);
+                    let x7b = parseInt(document.getElementById('q7f').value);
+                    
+                    let lucroX1 = -a7 * x7a * x7a + b7 * x7a - c7;
+                    let lucroX2 = -a7 * x7b * x7b + b7 * x7b - c7;
+                    let xMaximo = -b7 / (2 * -a7);
+                    let lucroMaximo = -a7 * xMaximo * xMaximo + b7 * xMaximo - c7;
+                    
+                    let lucro1Digitado = parseFloat(document.getElementById('q7e').value);
+                    let lucro2Digitado = parseFloat(document.getElementById('q7g').value);
+                    let xMaxDigitado = parseFloat(document.getElementById('q7h').value);
+                    let lucroMaxDigitado = parseFloat(document.getElementById('q7i').value);
+                    
+                    let acertos7 = 0;
+                    if (Math.abs(lucro1Digitado - lucroX1) < 0.1) acertos7++;
+                    if (Math.abs(lucro2Digitado - lucroX2) < 0.1) acertos7++;
+                    if (Math.abs(xMaxDigitado - xMaximo) < 0.1) acertos7++;
+                    if (Math.abs(lucroMaxDigitado - lucroMaximo) < 0.1) acertos7++;
+                    
+                    if (acertos7 === 4) {
+                        resultElement.innerHTML = 'Excelente! Problema de lucro resolvido!';
+                        resultElement.className = 'result correct';
+                    } else {
+                        resultElement.innerHTML = `Respostas: L(${x7a})=R$${lucroX1}, L(${x7b})=R$${lucroX2}, Lucro máximo: x=${xMaximo}, L=${lucroMaximo}`;
+                        resultElement.className = 'result incorrect';
+                    }
+                    break;
+                    
+                case 8:
+                    let a8f = parseInt(document.getElementById('q8a').value);
+                    let b8f = parseInt(document.getElementById('q8b').value);
+                    let a8g = parseInt(document.getElementById('q8c').value);
+                    let b8g = parseInt(document.getElementById('q8d').value);
+                    let c8g = parseInt(document.getElementById('q8e').value);
+                    
+                    let tipoF = "reta";
+                    let concavidadeG = a8g > 0 ? "cima" : "baixo";
+                    let xv8 = -b8g / (2 * a8g);
+                    let yv8 = a8g * xv8 * xv8 + b8g * xv8 + c8g;
+                    
+                    let tipoDigitado = document.getElementById('q8f').value;
+                    let concavidadeDigitada8 = document.getElementById('q8g').value;
+                    let xvDigitado8 = parseFloat(document.getElementById('q8h').value);
+                    let yvDigitado8 = parseFloat(document.getElementById('q8i').value);
+                    
+                    let acertos8 = 0;
+                    if (tipoDigitado === tipoF) acertos8++;
+                    if (concavidadeDigitada8 === concavidadeG) acertos8++;
+                    if (Math.abs(xvDigitado8 - xv8) < 0.1) acertos8++;
+                    if (Math.abs(yvDigitado8 - yv8) < 0.1) acertos8++;
+                    
+                    if (acertos8 === 4) {
+                        resultElement.innerHTML = 'Perfeito! Comparação compreendida!';
+                        resultElement.className = 'result correct';
+                    } else {
+                        resultElement.innerHTML = `Respostas: f(x) é ${tipoF}, g(x) tem concavidade ${concavidadeG}, V=(${xv8}, ${yv8})`;
+                        resultElement.className = 'result incorrect';
+                    }
+                    break;
+            }
+        }
+        
+        // Inicializar a página com a prova original visível
+        document.getElementById('prova-original').style.display = 'block';
+    </script>
+</body>
+</html>
